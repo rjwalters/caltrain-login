@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# Caltrain WiFi login helper
+# Temporarily disables custom DNS to allow captive portal login
+
+echo "Clearing DNS settings..."
+sudo networksetup -setdnsservers Wi-Fi empty
+
+echo "Opening captive portal page..."
+open "http://neverssl.com"
+
+echo ""
+read -p "Press Enter after you've logged in to restore DNS..."
+
+echo "Restoring DNS (8.8.8.8, 4.4.4.4)..."
+sudo networksetup -setdnsservers Wi-Fi 8.8.8.8 4.4.4.4
+
+echo "Done!"
